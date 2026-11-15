@@ -3,6 +3,8 @@
 
 <head>
 
+
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -3723,6 +3725,142 @@ alt="San Avlis — Founder and Creative Director of Sanavlis Creative Studio"
 
 </section>
 
+
+<!-- Sanavlis: Analytics privacy preferences -->
+<div id="ssc-consent" role="dialog" aria-label="Analytics privacy preferences" hidden
+     style="position:fixed; bottom:18px; left:50%; transform:translateX(-50%);
+     width:calc(100% - 36px); max-width:560px; padding:18px;
+     background:#111; color:#eee; border:1px solid #C9A66B;
+     border-radius:10px; z-index:99999; box-sizing:border-box;
+     box-shadow:0 5px 25px #0009; font:14px/1.5 Arial,sans-serif;">
+
+  <strong style="color:#C9A66B;">Your privacy matters</strong>
+
+  <p style="margin:10px 0;">
+    We use optional Google Analytics to understand website traffic.
+    Analytics only loads if you accept. Your choice is saved in your browser.
+    Read the
+    <a href="https://policies.google.com/privacy" target="_blank"
+       rel="noopener noreferrer" style="color:#C9A66B;">
+      Google Privacy Policy
+    </a>.
+  </p>
+
+<details style="margin:0 0 12px; font-size:12px; color:#ccc;">
+  <summary style="color:#C9A66B; cursor:pointer;">
+    Sanavlis Privacy Notice
+  </summary>
+  <p style="margin:8px 0 0;">
+    Sanavlis Creative Studio uses Google Analytics 4 only
+    with your consent. Google may use analytics cookies
+    and process information about pages visited,
+    approximate location, device and outbound-link clicks.
+    Our public visitor counter is provided by Hits.sh
+    and loads independently of Google Analytics.
+    It counts badge requests and may receive technical
+    connection data. You can change your Analytics
+    preference through Privacy settings.
+    For privacy questions or requests, contact
+    <a href="mailto:sanavliscreativestudio@gmail.com"
+       style="color:#C9A66B;">
+      sanavliscreativestudio@gmail.com
+    </a>.
+  </p>
+</details>
+
+  <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+    <button id="ssc-reject" type="button"
+            style="padding:9px 16px; background:#333; color:white;
+            border:1px solid #777; border-radius:5px; cursor:pointer;">
+      Reject
+    </button>
+    <button id="ssc-accept" type="button"
+            style="padding:9px 16px; background:#C9A66B; color:#111;
+            border:0; border-radius:5px; cursor:pointer; font-weight:bold;">
+      Accept Analytics
+    </button>
+  </div>
+</div>
+
+<button id="ssc-privacy-settings" type="button" hidden
+        style="position:fixed; bottom:8px; right:10px; z-index:99999;
+        background:#111; color:#C9A66B; border:1px solid #555;
+        border-radius:5px; padding:5px 9px; font-size:11px; cursor:pointer;">
+  Privacy settings
+</button>
+
+<script>
+(function () {
+  const key = 'sanavlis_analytics_consent';
+  const banner = document.getElementById('ssc-consent');
+  const settings = document.getElementById('ssc-privacy-settings');
+  let preference = null;
+
+  try {
+    preference = localStorage.getItem(key);
+  } catch (e) {}
+
+  function loadAnalytics() {
+    if (document.getElementById('ssc-ga4-script')) return;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-7K7LD2MYHC');
+
+    const script = document.createElement('script');
+    script.id = 'ssc-ga4-script';
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-7K7LD2MYHC';
+    document.head.appendChild(script);
+  }
+
+  function choose(value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {}
+
+    banner.hidden = true;
+    settings.hidden = false;
+
+    if (value === 'accept') {
+      loadAnalytics();
+    
+} else if (document.getElementById('ssc-ga4-script')) {
+  document.cookie.split(';').forEach(function (cookie) {
+    const name = cookie.split('=')[0].trim();
+    if (name === '_ga' || name.startsWith('_ga_')) {
+      document.cookie = name + '=; Max-Age=0; path=/';
+      document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+    }
+  });
+  window.location.reload();
+}
+
+  }
+
+  document.getElementById('ssc-accept').addEventListener('click', function () {
+    choose('accept');
+  });
+
+  document.getElementById('ssc-reject').addEventListener('click', function () {
+    choose('reject');
+  });
+
+  settings.addEventListener('click', function () {
+    banner.hidden = false;
+  });
+
+  if (preference === 'accept') {
+    loadAnalytics();
+    settings.hidden = false;
+  } else if (preference === 'reject') {
+    settings.hidden = false;
+  } else {
+    banner.hidden = false;
+  }
+})();
+</script>
 
 </body>
 
