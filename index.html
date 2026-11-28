@@ -3031,6 +3031,137 @@ background-size: contain;
 .collections-rally-bg {
     opacity: 1;
 }
+
+        /* SANAVLIS — VINTAGE MOTORSPORT GALLERY (new section only) */
+        .ssc-gallery-section {
+            background: #111111;
+            padding: 90px 25px 105px;
+            border-top: 1px solid #24201a;
+            scroll-margin-top: 24px;
+        }
+        .ssc-gallery-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .ssc-gallery-eyebrow {
+            text-align: center;
+            color: #C8A24A;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .ssc-gallery-title {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 60px);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 0 0 16px;
+        }
+        .ssc-gallery-intro {
+            text-align: center;
+            max-width: 670px;
+            margin: 0 auto 54px;
+            color: #a7a7a7;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+        .ssc-art-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 26px;
+        }
+        .ssc-art-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #151515;
+            border: 1px solid #33302b;
+            border-radius: 3px;
+            transition: transform .3s ease, border-color .3s ease;
+        }
+        .ssc-art-card:hover {
+            transform: translateY(-4px);
+            border-color: #C8A24A;
+        }
+        .ssc-art-frame {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 40%, #888888 0%, #606060 74%, #424242 100%);
+            aspect-ratio: 1 / 1;
+            padding: 18px;
+            border-bottom: 1px solid #3a3429;
+        }
+        /* Approved image backgrounds: vivid, faithful to each artwork */
+        .ssc-art-frame--black { background: #000000; }
+        .ssc-art-frame--green { background: #007A4B; }
+        .ssc-art-frame--white { background: #FFFFFF; }
+        .ssc-art-image {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            height: auto;
+            width: auto;
+            object-fit: contain;
+        }
+        .ssc-art-body {
+            padding: 23px 20px 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            align-items: center;
+        }
+        .ssc-art-name {
+            color: #f1f1f1;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.15;
+            margin: 0 0 19px;
+            min-height: 58px;
+        }
+        .ssc-art-shops {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: auto;
+            width: 100%;
+        }
+        .ssc-art-shop {
+            min-width: 110px;
+            flex: 1 1 auto;
+            max-width: 158px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 12px;
+            text-decoration: none;
+            color: #e7e7e7;
+            font-size: 11px;
+            letter-spacing: .6px;
+            border: 1px solid #C8A24A;
+            border-radius: 2px;
+            transition: color .25s, background-color .25s;
+        }
+        .ssc-art-shop:hover,
+        .ssc-art-shop:focus-visible {
+            color: #111111;
+            background: #C8A24A;
+        }
+        @media (max-width: 950px) {
+            .ssc-art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 620px) {
+            .ssc-gallery-section { padding: 64px 18px 80px; }
+            .ssc-art-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+            .ssc-art-name { min-height: auto; }
+        }
+
     </style>
 
 
@@ -3544,6 +3675,73 @@ background-size: contain;
 </section>
 
 
+
+<!-- =================================
+     VINTAGE MOTORSPORT — ART GALLERY
+================================= -->
+<section class="ssc-gallery-section" id="vintage-motorsport" aria-labelledby="ssc-vintage-title">
+    <div class="ssc-gallery-inner">
+        <p class="ssc-gallery-eyebrow">Sanavlis Creative Studio</p>
+        <h2 class="ssc-gallery-title" id="ssc-vintage-title">Vintage Motorsport</h2>
+        <p class="ssc-gallery-intro">Six selected designs celebrating the heritage, identity and atmosphere of classic motorsport. Explore each artwork and choose your favorite store.</p>
+        <div class="ssc-art-grid">
+            <article class="ssc-art-card">
+                <div class="ssc-art-frame ssc-art-frame--black">
+                    <img class="ssc-art-image" src="assets/vintage-motorsport-01-jps-team-lotus.webp" alt="John Player Special — Team Special artwork by Sanavlis Creative Studio" loading="lazy" decoding="async" width="600" height="551">
+                </div>
+                <div class="ssc-art-body">
+                    <h3 class="ssc-art-name">John Player Special — Team Special</h3>
+                    <div class="ssc-art-shops"><a class="ssc-art-shop" href="https://www.redbubble.com/shop/ap/176736860" target="_blank" rel="noopener noreferrer" aria-label="View John Player Special — Team Special on Redbubble">Redbubble</a> <a class="ssc-art-shop" href="https://www.teepublic.com/t-shirt/62609543-97-t-jps-f-1-team-season-85-motorsport-art?store_id=3004579" target="_blank" rel="noopener noreferrer" aria-label="View John Player Special — Team Special on TeePublic">TeePublic</a></div>
+                </div>
+            </article>
+            <article class="ssc-art-card">
+                <div class="ssc-art-frame ssc-art-frame--green">
+                    <img class="ssc-art-image" src="assets/vintage-motorsport-02-benetton-f1.webp" alt="Benetton F1 — 1980s artwork by Sanavlis Creative Studio" loading="lazy" decoding="async" width="600" height="468">
+                </div>
+                <div class="ssc-art-body">
+                    <h3 class="ssc-art-name">Benetton F1 — 1980s</h3>
+                    <div class="ssc-art-shops"><a class="ssc-art-shop" href="https://www.redbubble.com/shop/ap/172231917" target="_blank" rel="noopener noreferrer" aria-label="View Benetton F1 — 1980s on Redbubble">Redbubble</a> <a class="ssc-art-shop" href="https://www.teepublic.com/t-shirt/58785195-benetton-f1-team-80s-vintage-art?store_id=3004579" target="_blank" rel="noopener noreferrer" aria-label="View Benetton F1 — 1980s on TeePublic">TeePublic</a></div>
+                </div>
+            </article>
+            <article class="ssc-art-card">
+                <div class="ssc-art-frame ssc-art-frame--white">
+                    <img class="ssc-art-image" src="assets/vintage-motorsport-03-parmalat-brabham.webp" alt="Parmalat Brabham — 1981 artwork by Sanavlis Creative Studio" loading="lazy" decoding="async" width="600" height="478">
+                </div>
+                <div class="ssc-art-body">
+                    <h3 class="ssc-art-name">Parmalat Brabham — 1981</h3>
+                    <div class="ssc-art-shops"><a class="ssc-art-shop" href="https://www.redbubble.com/shop/ap/172232358" target="_blank" rel="noopener noreferrer" aria-label="View Parmalat Brabham — 1981 on Redbubble">Redbubble</a> <a class="ssc-art-shop" href="https://www.teepublic.com/t-shirt/62095094-brabham-parmalat-bt49-season-81?store_id=3004579" target="_blank" rel="noopener noreferrer" aria-label="View Parmalat Brabham — 1981 on TeePublic">TeePublic</a></div>
+                </div>
+            </article>
+            <article class="ssc-art-card">
+                <div class="ssc-art-frame ssc-art-frame--white">
+                    <img class="ssc-art-image" src="assets/vintage-motorsport-04-skoal-bandit-ram.webp" alt="Skoal Bandit — RAM Racing artwork by Sanavlis Creative Studio" loading="lazy" decoding="async" width="600" height="598">
+                </div>
+                <div class="ssc-art-body">
+                    <h3 class="ssc-art-name">Skoal Bandit — RAM Racing</h3>
+                    <div class="ssc-art-shops"><a class="ssc-art-shop" href="https://www.redbubble.com/shop/ap/186124047" target="_blank" rel="noopener noreferrer" aria-label="View Skoal Bandit — RAM Racing on Redbubble">Redbubble</a> <a class="ssc-art-shop" href="https://www.teepublic.com/t-shirt/102618932-ram-racing-grand-prix-team-motorsport-art-n-2?store_id=3004579" target="_blank" rel="noopener noreferrer" aria-label="View Skoal Bandit — RAM Racing on TeePublic">TeePublic</a></div>
+                </div>
+            </article>
+            <article class="ssc-art-card">
+                <div class="ssc-art-frame ssc-art-frame--white">
+                    <img class="ssc-art-image" src="assets/vintage-motorsport-05-footwork-1991.webp" alt="Footwork — 1991 artwork by Sanavlis Creative Studio" loading="lazy" decoding="async" width="600" height="489">
+                </div>
+                <div class="ssc-art-body">
+                    <h3 class="ssc-art-name">Footwork — 1991</h3>
+                    <div class="ssc-art-shops"><a class="ssc-art-shop" href="https://www.redbubble.com/shop/ap/186123315" target="_blank" rel="noopener noreferrer" aria-label="View Footwork — 1991 on Redbubble">Redbubble</a> <a class="ssc-art-shop" href="https://www.teepublic.com/t-shirt/102618853-footwork-fa12-f1-team-season-91-motorsport-art-n-2?store_id=3004579" target="_blank" rel="noopener noreferrer" aria-label="View Footwork — 1991 on TeePublic">TeePublic</a></div>
+                </div>
+            </article>
+            <article class="ssc-art-card">
+                <div class="ssc-art-frame ssc-art-frame--black">
+                    <img class="ssc-art-image" src="assets/vintage-motorsport-06-coloni-cosworth.webp" alt="Coloni Motorsport — Cosworth artwork by Sanavlis Creative Studio" loading="lazy" decoding="async" width="600" height="536">
+                </div>
+                <div class="ssc-art-body">
+                    <h3 class="ssc-art-name">Coloni Motorsport — Cosworth</h3>
+                    <div class="ssc-art-shops"><a class="ssc-art-shop" href="https://www.redbubble.com/shop/ap/173170248" target="_blank" rel="noopener noreferrer" aria-label="View Coloni Motorsport — Cosworth on Redbubble">Redbubble</a> <a class="ssc-art-shop" href="https://www.teepublic.com/t-shirt/79348364-coloni-motorsport-f1-team-sticker-motorsport-art?store_id=3004579" target="_blank" rel="noopener noreferrer" aria-label="View Coloni Motorsport — Cosworth on TeePublic">TeePublic</a></div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
 
 <!-- =================================
      ABOUT
