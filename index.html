@@ -5018,7 +5018,10 @@ alt="San Avlis — Founder and Creative Director of Sanavlis Creative Studio"
       loadAnalytics();
     
 } else if (document.getElementById('ssc-ga4-script')) {
-  document.cookie.split(';').forEach(function (cookie) {
+  
+window['ga-disable-G-7K7LD2MYHC'] = true;
+
+        document.cookie.split(';').forEach(function (cookie) {
     const name = cookie.split('=')[0].trim();
     if (name === '_ga' || name.startsWith('_ga_')) {
       document.cookie = name + '=; Max-Age=0; path=/';
